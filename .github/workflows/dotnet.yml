@@ -12,7 +12,13 @@ on:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    strategy:
+      # Let both jobs finish, so a failure on one OS does not hide the result on the other
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    runs-on: ${{ matrix.os }}
 
     steps:
     - uses: actions/checkout@v7
