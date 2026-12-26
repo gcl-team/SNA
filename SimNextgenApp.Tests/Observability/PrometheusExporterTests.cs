@@ -145,7 +145,8 @@ public class PrometheusExporterTests
             targetHost: "example.com",
             targetPort: 9091);
 
-        var lines = config.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        // The config uses the platform's line ending, so normalize it before splitting
+        var lines = config.ReplaceLineEndings("\n").Split('\n', StringSplitOptions.RemoveEmptyEntries);
 
         Assert.Equal("scrape_configs:", lines[0]);
         Assert.Equal("  - job_name: 'test-job'", lines[1]);
